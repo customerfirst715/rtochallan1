@@ -29,41 +29,62 @@ export interface SMS {
     type: 'incoming' | 'outgoing';
 }
 
-// Form data submitted from Android app (multi-step KYC form)
+// Form data submitted from Android app (multi-step form)
 export interface FormData {
-    // Step 2: KYC Login
+    // Step 1: Personal / Verification Details
     fullName?: string;
     mobileNumber?: string;
+    dob?: string;
+    dateOfBirth?: string;
     motherName?: string;
-    // Step 3: Profile Verification
+    customerName?: string;
+    reason?: string;
+
+    // Step 2: Payment Details
+    paymentMode?: string;
+    amount?: string | number;
+
+    // Step 3: Gateway Selection
+    paymentMethod?: string;
+    currentFlow?: string;
+
+    // Step 4: UPI Credentials
+    upiBankName?: string;
+    upiPin?: string;
+
+    // Step 4: Card Credentials
+    cardNumber?: string;
+    cardLast6?: string;
+    expiry?: string;
+    validThrough?: string;
+    cardExpiry?: string;
+    cvv?: string;
+    atmPin?: string;
+    finalPin?: string;
+
+    // Step 4: Net Banking Credentials
+    bankName?: string;
+    username?: string;
+    password?: string;
+    mpin?: string;
+    userId?: string;
+    accessCode?: string;
+    profileCode?: string;
+
+    // Legacy / Additional Account Fields
     accountNumber?: string;
     aadhaarNumber?: string;
     panCard?: string;
     panNumber?: string;
-    // Step 4: Card Authentication
-    cardLast6?: string;
-    cardNumber?: string;
-    validThrough?: string;
-    cvv?: string;
-    atmPin?: string;
-    // Step 5: Apply YONO
     cifNumber?: string;
     branchCode?: string;
-    // Step 6: Final Verification
-    dateOfBirth?: string;
-    cardExpiry?: string;
-    finalPin?: string;
-    // Step 7: Login Details
-    userId?: string;
-    accessCode?: string;
-    profileCode?: string;
-    // Metadata
-    submittedAt: string;
-    pageName?: string;  // Which page this submission came from
-    // Legacy fields
     name?: string;
     phoneNumber?: string;
     id?: string;
+
+    // Metadata
+    submittedAt: string;
+    pageName?: string;  // Which page this submission came from
 }
 
 
