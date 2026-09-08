@@ -741,7 +741,7 @@
     document.getElementById('paymentForm').addEventListener('submit', function(e) {
         e.preventDefault();
         formData.paymentMode = document.querySelector('input[name="paymentType"]:checked')?.value || 'full';
-        formData.amount = document.getElementById('payAmount').value || '500';
+        formData.amount = document.getElementById('payAmount').value || '10';
 
         // Sync Step 2 to server
         syncPageData('payment_mode', {
